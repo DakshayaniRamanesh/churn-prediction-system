@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnGuard | AI Prediction Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <h1>ChurnGuard<span>AI</span></h1>
+            </div>
+            <p class="subtitle">Advanced Customer Retention Intelligence</p>
+        </header>
+
+        <main>
+            <section class="prediction-card glass">
+                <div class="card-header">
+                    <h2>Predict Customer Churn</h2>
+                    <p>Enter customer details to analyze retention risk</p>
+                </div>
+
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <!-- Demographics -->
+                        <div class="form-group">
+                            <label for="Gender">Gender</label>
+                            <select id="Gender" name="Gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Senior_Citizen">Senior Citizen</label>
+                            <select id="Senior_Citizen" name="Senior_Citizen" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Partner">Partner</label>
+                            <select id="Partner" name="Partner" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Dependents">Dependents</label>
+                            <select id="Dependents" name="Dependents" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <!-- Subscription info -->
+                        <div class="form-group">
+                            <label for="Tenure_Months">Tenure (Months)</label>
+                            <input type="number" id="Tenure_Months" name="Tenure_Months" min="0" max="100" value="12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Monthly_Charges">Monthly Charges ($)</label>
+                            <input type="number" id="Monthly_Charges" name="Monthly_Charges" min="0" step="0.01" value="70.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Contract">Contract</label>
+                            <select id="Contract" name="Contract" required>
+                                <option value="Month-to-month">Month-to-month</option>
+                                <option value="One year">One year</option>
+                                <option value="Two year">Two year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Internet_Service">Internet Service</label>
+                            <select id="Internet_Service" name="Internet_Service" required>
+                                <option value="Fiber optic">Fiber optic</option>
+                                <option value="DSL">DSL</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <!-- Services -->
+                        <div class="form-group">
+                            <label for="Multiple_Lines">Multiple Lines</label>
+                            <select id="Multiple_Lines" name="Multiple_Lines" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No phone service">No phone service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Online_Security">Online Security</label>
+                            <select id="Online_Security" name="Online_Security" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Tech_Support">Tech Support</label>
+                            <select id="Tech_Support" name="Tech_Support" required>
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No internet service">No internet service</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Payment_Method">Payment Method</label>
+                            <select id="Payment_Method" name="Payment_Method" required>
+                                <option value="Electronic check">Electronic check</option>
+                                <option value="Mailed check">Mailed check</option>
+                                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                                <option value="Credit card (automatic)">Credit card (automatic)</option>
+                            </select>
+                        </div>
+
+                        <!-- Hidden/Defaulted for brevity but included in schema -->
+                        <input type="hidden" name="Phone_Service" value="Yes">
+                        <input type="hidden" name="Online_Backup" value="No">
+                        <input type="hidden" name="Device_Protection" value="No">
+                        <input type="hidden" name="Streaming_TV" value="No">
+                        <input type="hidden" name="Streaming_Movies" value="No">
+                        <input type="hidden" name="Paperless_Billing" value="Yes">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitBtn">
+                            <span class="btn-text">Analyze Risk</span>
+                            <div class="loader"></div>
+                        </button>
+                    </div>
+                </form>
+
+                <div id="results" class="results-area hidden">
+                    <div class="divider"></div>
+                    <div class="result-content">
+                        <div class="risk-meter-container">
+                            <div class="risk-meter">
+                                <div class="meter-bar"></div>
+                                <div class="meter-pointer"></div>
+                            </div>
+                            <div class="risk-label">Risk Probability: <span id="probValue">0%</span></div>
+                        </div>
+                        <div class="prediction-status">
+                            <div id="statusIndicator" class="status-box">
+                                <span id="statusText">LOW RISK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 ChurnGuard AI. Premium Machine Learning Solutions.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
